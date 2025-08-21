@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام إدارة العملاء - Inspire Customers</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1><i class="fas fa-users"></i> نظام إدارة العملاء</h1>
+            <p>Inspire Customers Management System</p>
+        </header>
+
+        <!-- Search Section -->
+        <section class="search-section">
+            <div class="search-container">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="ابحث بالاسم أو رقم التليفون...">
+                    <button id="searchBtn"><i class="fas fa-search"></i></button>
+                </div>
+                <button id="addCustomerBtn" class="add-btn">
+                    <i class="fas fa-plus"></i> إضافة عميل جديد
+                </button>
+            </div>
+        </section>
+
+        <!-- Customer Form Modal -->
+        <div id="customerModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="modalTitle">إضافة عميل جديد</h2>
+                    <span class="close">&times;</span>
+                </div>
+                <form id="customerForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="customerName">اسم العميل *</label>
+                            <input type="text" id="customerName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="customerPhone">رقم التليفون *</label>
+                            <input type="tel" id="customerPhone" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="customerEmail">البريد الإلكتروني</label>
+                            <input type="email" id="customerEmail">
+                        </div>
+                        <div class="form-group">
+                            <label for="customerAddress">العنوان</label>
+                            <input type="text" id="customerAddress">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="orderDetails">تفاصيل الطلب</label>
+                            <textarea id="orderDetails" rows="3"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="orderDuration">مدة الجلوس (بالساعات)</label>
+                            <input type="number" id="orderDuration" min="0" step="0.5">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="orderDate">تاريخ الطلب</label>
+                            <input type="date" id="orderDate">
+                        </div>
+                        <div class="form-group">
+                            <label for="customerNotes">ملاحظات</label>
+                            <textarea id="customerNotes" rows="2"></textarea>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="save-btn">
+                            <i class="fas fa-save"></i> حفظ
+                        </button>
+                        <button type="button" class="cancel-btn" onclick="closeModal()">
+                            <i class="fas fa-times"></i> إلغاء
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Customers Table -->
+        <section class="customers-section">
+            <div class="table-container">
+                <table id="customersTable">
+                    <thead>
+                        <tr>
+                            <th>الاسم</th>
+                            <th>رقم التليفون</th>
+                            <th>البريد الإلكتروني</th>
+                            <th>تفاصيل الطلب</th>
+                            <th>مدة الجلوس</th>
+                            <th>تاريخ الطلب</th>
+                            <th>الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="customersTableBody">
+                        <!-- البيانات ستتم إضافتها ديناميكياً -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Statistics Section -->
+        <section class="stats-section">
+            <div class="stats-container">
+                <div class="stat-card">
+                    <i class="fas fa-users"></i>
+                    <div class="stat-info">
+                        <h3>إجمالي العملاء</h3>
+                        <span id="totalCustomers">0</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-clock"></i>
+                    <div class="stat-info">
+                        <h3>إجمالي الساعات</h3>
+                        <span id="totalHours">0</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-calendar"></i>
+                    <div class="stat-info">
+                        <h3>طلبات اليوم</h3>
+                        <span id="todayOrders">0</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmModal" class="modal">
+        <div class="modal-content confirm-modal">
+            <div class="modal-header">
+                <h3>تأكيد الحذف</h3>
+            </div>
+            <div class="modal-body">
+                <p>هل أنت متأكد من حذف هذا العميل؟</p>
+            </div>
+            <div class="modal-actions">
+                <button id="confirmDeleteBtn" class="delete-btn">
+                    <i class="fas fa-trash"></i> حذف
+                </button>
+                <button onclick="closeConfirmModal()" class="cancel-btn">
+                    <i class="fas fa-times"></i> إلغاء
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
